@@ -41,12 +41,12 @@ Sets the repeat point. If this tag is present, when the parser reaches the last 
 The user should call `convert_sympy_ssml(<sympy object>, <quantity mode>)`.  
 The quantity modes determine how parentheses will be stated out loud. The modes are:  
 ` QuantityModes.NO_INDICATOR `  
-Parentheses will not affect the final audio. &nbsp  
+Parentheses will not affect the final audio.  
 ` QuantityModes.QUANTITY `  
 Each set of begin and end parentheses will start with the words \"begin quantity\" and end with \"end quantity\".    
 ` QuantityModes.QUANTITY_NUMBERED `  
 Each set of begin and end parentheses will start with the words \"begin nth quantity\" and end with \"end nth quantity\", where n is the depth of the current quantity. Depth refers to the number of quantities surrounding the current quantity.    
 ` QuantityModes.PARENTHESES `  
-Same as ` QuantityModes.QUANTITY ` , but with \"begin parentheses\" and \"end parentheses\".    
+Same as QuantityModes.QUANTITY , but with \"begin parentheses\" and \"end parentheses\".    
 ` QuantityModes.PARENTHESES_NUMBERED `  
-Same as ` QuantityModes.QUANTITY_NUMBERED ` , but with \"begin nth parentheses\" and \"end nth parentheses\".    
+Same as QuantityModes.QUANTITY_NUMBERED , but with \"begin nth parentheses\" and \"end nth parentheses\".    
