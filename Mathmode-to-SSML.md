@@ -1,5 +1,6 @@
-# Math Mode
 When the main LaTeX parser flags an argument as a LaTeX mathmode object it will be fed into another parser that generates LaTeX mathmode to a Sympy object, then a Sympy object to SSML.
+
+# Implementation
 
 Building off of [augustt198’s latex2sympy parser](https://github.com/augustt198/latex2sympy) on github, we are able to use ANTLR which is a parser generator to create a tree to convert LaTeX commands into Sympy objects. The Sympy to SSML portion of this mathmode parser uses XML and the sympy library to parse each object. Documentation in regards to the XML structure can be shown below. When parenthesis are encountered within each sympy math object, we add start parenthesis and end parentheses within the document to ensure that our users can comprehend a math equation.
 ## Issues and Refactoring
@@ -35,3 +36,6 @@ Sets the repeat point. If this tag is present, when the parser reaches the last 
 >    \<text\>plus\</text\>  
 >    \<arg /\>  
 >\</Add\>  
+
+# Usage of SympyToSSML
+The user should call `convert_sympy_ssml(<sympy object>, <quantity mode>)`.
