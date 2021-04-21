@@ -23,7 +23,7 @@ It parses through the XML tags and the args array of the Sympy class in parallel
 
 \<\!\-\-Name of sympy class that represents addition\-\-\>  
 \<Add\>  
-    Allows an arbitrary number of arguments.  
+    \<\!\-\-Allows an arbitrary number of arguments.\-\-\>    
     \<arg /\>  
     \<\!\-\-Everything below this tag will be repeated until there are no more args\-\-\>  
     \<repeat /\>  
