@@ -38,4 +38,11 @@ Sets the repeat point. If this tag is present, when the parser reaches the last 
 >\</Add\>  
 
 # Usage of SympyToSSML
-The user should call `convert_sympy_ssml(<sympy object>, <quantity mode>)`.
+The user should call `convert_sympy_ssml(<sympy object>, <quantity mode>)`.  
+The quantity modes determine how parentheses will be stated out loud. The modes are:  
+` QuantityModes.NO_INDICATOR `  
+Parentheses will not affect the final audio.
+` QuantityModes.QUANTITY `  
+Each set of begin and end parentheses will start with the words \"begin quantity\" and end with \"begin quantity\".
+` QuantityModes.QUANTITY_NUMBERED `
+   
