@@ -1,0 +1,33 @@
+User Story  
+As a researcher I want math equations converted to English so that I can comprehend them when read aloud.
+Design  
+When the main LaTeX parser flags an argument as a LaTeX mathmode object it will be fed into another parser that generates LaTeX mathmode to a Sympy object, then a Sympy object to SSML.
+
+Building off of augustt198’s latex2sympy parser on github, we are able to use ANTLR which is a parser generator to create a tree to convert LaTeX commands into Sympy objects. The Sympy to SSML portion of this mathmode parser uses XML and the sympy library to parse each object. Documentation in regards to the XML structure can be shown below. When parenthesis are encountered within each sympy math object, we add start parenthesis and end parentheses within the document to ensure that our users can comprehend a math equation.
+Issues and Refactoring
+There are still a large amount of math commands that our XML document does not currently contain. Hopefully we will expand to higher level math for example calculus equations such as derivatives in being read more fluently. The ANTLR parser generator also has a limitation on certain mathmode equations that it recognizes from LaTeX, with a revamped XML structure to incorporate a larger range of Sympy math objects, it needs to also be addressed that there ANTLR may need to be expanded to support other math features it does not currently include.
+Sympytossml XML Structure
+Each sympy object supported by sympytossml is represented by an entry in sympy_funcs.xml.
+The tag of this entry must be the name of the sympy class, which can be found on docs.sympy.org.
+The program will use this entry to parse through the function in a linear fashion.
+It parses through the XML tags and the args array of the Sympy class in parallel, so the first instance of <arg /> in the XML element is always the first argument in the Sympy args array, unless it is after a <repeat /> tag.
+
+XML Tags:  
+<
+<text>      - Anything inside this tag will be appended to the final string in its entirety. There should be no spaces before or after the text
+<arg />     - An argument from the sympy function.
+<subarg />  - An argument from a subarray within the sympy function's main arg array. See Sum for an example.
+<repeat />  - Sets the repeat point. If this tag is present, when the parser reaches the last XML element, it will loop back here until the end of the Sympy args array is reached.
+>
+Example:  
+<
+<Add>                          Name of sympy class that represents addition
+    <arg />                    
+    <repeat />              Allows an arbitrary number of arguments.
+                                   Everything below this tag will be repeated
+                                   until there are no more args
+
+    <text>plus</text>       No spaces before or after 'plus'
+    <arg />
+</Add>
+>
