@@ -13,10 +13,10 @@ It parses through the XML tags and the args array of the Sympy class in parallel
 ### XML Tags:  
 
 
-\<text\>      Anything inside this tag will be appended to the final string in its entirety. There should be no spaces before or after the text  
-\<arg /\>     An argument from the sympy function.  
-\<subarg /\>  An argument from a subarray within the sympy function's main arg array. See Sum for an example.  
-\<repeat /\>  Sets the repeat point. If this tag is present, when the parser reaches the last XML element, it will loop back here until the end of the Sympy args array is reached.  
+\<text\>      Anything inside this tag will be appended to the final string in its entirety. There should be no spaces before or after the text  
+\<arg /\>     An argument from the sympy function.  
+\<subarg /\>  An argument from a subarray within the sympy function's main arg array. See Sum for an example.  
+\<repeat /\>  Sets the repeat point. If this tag is present, when the parser reaches the last XML element, it will loop back here until the end of the Sympy args array is reached.  
 
 
 ### Example:  
