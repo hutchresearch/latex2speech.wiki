@@ -6,7 +6,7 @@
 
 **Elastic Beanstalk:** We use Elastic beanstalk to automate our deployment to the cloud using an EC2 instance. Follow this guide to upload the Flask Application to [Elastic Beanstalk.](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/create-deploy-python-flask.html)
 
-Recommendation for future hosting: From our client, Amazon Polly's usage of SSML is a have-to-have. Since other text-to-speech applications don't support SSML aswell as Pollly or is a decent speech sythesizer this is encessary. With Amazon Polly, it would then be necessary to use an S3 bucket to store the audio file somewhere. In the end, having Amazon Polly + S3 are have to haves and you can host the application elsewhere. Possible locations for hosting this Flask application are either Heroku, or PythonAnywhere.
+**Recommendation for future hosting:** From our client, Amazon Polly's usage of SSML is a have-to-have. Since other text-to-speech applications don't support SSML aswell as Pollly or is a decent speech sythesizer this is encessary. With Amazon Polly, it would then be necessary to use an S3 bucket to store the audio file somewhere. In the end, having Amazon Polly + S3 are have to haves and you can host the application elsewhere. Possible locations for hosting this Flask application are either Heroku, or PythonAnywhere.
 
 Note: Since this project requires code to be run on the backend, there is no "free" way to have permanent hosting. Hosting must be done on a server somewhere which will eventually cause payment.
 
