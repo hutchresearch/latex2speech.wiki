@@ -1,6 +1,5 @@
 Commands Currently Supported:
 
-***
 \title
 \author
 \date
@@ -60,7 +59,7 @@ Commands Currently Supported:
 \xi
 \ell
 
-***
+
 
 
 
