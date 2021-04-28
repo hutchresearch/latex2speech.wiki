@@ -1,5 +1,3 @@
-# Future Project Hosting
-
 ## Tex2Speech 9/2020 - 06/2021 Hosting
 
 **Amazon Polly:** Our speech sythesizer. We choose AWS Polly since it supports SSML. Other Text-To-Speech applications such as Google Cloud TTS use SSML, however don't have as many supported tags as Polly does.
