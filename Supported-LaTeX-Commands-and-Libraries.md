@@ -1,4 +1,4 @@
-Commands Currently Supported:
+Commands the Parser Currently Supports:
 
 >>  \title
 
@@ -104,10 +104,6 @@ Commands Currently Supported:
 
 > > \eta
 
-> > \geq
-
-> > \le
-
 > > \psi
 
 > > \epsilon
@@ -115,6 +111,159 @@ Commands Currently Supported:
 > > \xi
 
 > > \ell
+
+Commands Supported by Sympy:
+> > \geq
+
+> > \le
+
+> > \GreaterThan
+
+> > \LessThan
+
+> > \Add
+
+> > \times
+
+> > \Pow
+
+> > \Equality
+
+> > \StrictGreaterThan
+
+> > \StrictLessThan
+
+> > \mod
+
+> > \And 
+
+> > \Or
+
+> > \lnot (\neg?)
+
+> > \veebar
+
+> > \nand
+
+> > \nor
+
+> > \sin
+
+> > \cos
+
+> > \tan
+
+> > \cot
+
+> > \sec
+
+> > \csc
+
+> > \asin
+
+> > \acos
+
+> > \atan
+
+> > \acot
+
+> > \asec
+
+> > \acsc
+
+> > \sinh
+
+> > \cosh
+
+> > \tanh
+
+> > \coth
+
+> > \sech
+
+> > \csch
+
+> > \asinh
+
+> > \acosh
+
+> > \atanh
+
+> > \acoth
+
+> > \asech
+
+> > \acsch
+
+> > \sinc
+
+> > \atan2
+
+> > \log
+
+> > \deg
+
+> > \gcd
+
+> > (\lceil, \rceil?)
+
+> > (\lfloor, \rfloor?)
+
+> > \abs
+
+> > \min
+
+> > \max
+
+> > \im
+
+> > \re
+
+> > \conjugate
+
+> > \polar_lift
+
+> > \IdentityFunction
+
+> > \bell
+
+> > \bernoulli
+
+> > \catalan
+
+> > \euler
+
+> > \lucas
+
+> > \genocchi
+
+> > \partition
+
+> > \sum
+
+> > \factorial
+
+> > \RisingFactorial
+
+> > \FallingFactorial
+
+> > \subfactorial
+
+> > \factorial2
+
+> > \Derivative
+
+> > \Integral
+
+> > \Limit
+
+> > \exp
+
+> > \Piecewise
+
+> > \ExprCondPair
+
+> > \harmonic
 
 
 
