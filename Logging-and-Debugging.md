@@ -1,8 +1,9 @@
 This project contains a small logging utility that is useful for debugging.  
 To use it, first import it into your file.  
-`from logger import log, writelog`  
+`from logger import log, writelog, clearlog`  
 To make a log, do `log('MY_TAG', 'my debugging statement or info log')`  
-To print all logs with the tag 'MY_TAG', do `writelog('MY_TAG')`
+To print all logs with the tag 'MY_TAG', do `writelog('MY_TAG')`  
+To clear the 'MY_TAG' logs, do `clearlog('MY_TAG')
 
 Open logger_config.cfg to edit the following settings:
 * **enabled** enables or disables the logger across the entire project. This allows you to disable it in a production environment to ensure it isn't slowing things down.
