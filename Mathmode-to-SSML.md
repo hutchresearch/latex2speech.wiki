@@ -56,4 +56,4 @@ Same as QuantityModes.QUANTITY_NUMBERED , but with \"begin nth parentheses\" and
 There are some sympy functions we did not implement due to a lack of mathematical knowledge. These are noted in static/sympy_funcs.xml  
 
 Many LaTeX documents contain math mode portions which are not actually proper math expressions and thus are not able to be converted by our process.  
-For example, a latex document might contain "z$_2$" when the author wants a subscript. "_2" is not a math equation. We were unable to find a good solution for this issue. Future developers may want to adopt a different approach instead of assuming all math mode strings are proper math equations.
+For example, a latex document might contain "z$_2$" when the author wants a subscript. "_2" is not a math equation. We were unable to find a good solution for this issue; we simply added an if statement at the end of tex_to_sympy.py which prevents these subscript strings from going through the mathmode to ssml process. Future developers may want to adopt a different approach instead of assuming all math mode strings are proper math equations.
