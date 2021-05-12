@@ -24,6 +24,7 @@ An argument from a subarray within the sympy function's main arg array. See Sum 
 ` <repeat \> `  
 Sets the repeat point. If this tag is present, when the parser reaches the last XML element, it will loop back here until the end of the Sympy args array is reached.  
 
+As a convention, text at the beginning of a function does NOT start with "the". For example: <text>integral of</text>, NOT <text>the integral of</text>
 
 ### Example:  
 
