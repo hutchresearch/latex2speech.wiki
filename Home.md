@@ -5,3 +5,5 @@ Math mode content is made ready for text-to-speech by the [MathModeToSSML module
 
 To ensure audio is comprehensible, we mark up text with [SSML](https://www.w3.org/TR/speech-synthesis/) before text-to-speech generation.  
 Once LaTeX has been converted to human-readable text and marked up with SSML, [AWS Polly](https://aws.amazon.com/polly/) is used to generate spoken audio.
+
+Opportunities for future development can be found in the wiki pages under **Future Work**.
