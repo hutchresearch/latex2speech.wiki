@@ -19,52 +19,54 @@ Under the root LaTeX node there can be either \<cmd\> or \<env\> tags. The corre
 
 Sample
 ```
-\<latex\>  
-\<cmd name="foo"\>  
-    asdf  
-    \<prosody strength="strong"\>  
-        more text  
-        \<arg num="2"/\>  
-    \</prosody\>  
-    \<arg num="1"\>  
-\</cmd\>  
-\<env name="bar"\>  
-    \<says\>  
-        \<break time="3ms"/\>  
-        qwerty  
-        \<content/\>  
-        \<arg num="3"\>  
-    \</says\>  
-    \<defines\>  
-        \<cmd name="baz"\>  
-            buz  
-        \</cmd\>  
-    \</defines\>  
-\</env\>  
-\</latex\>  
+Sample
+<latex>
+<cmd name=”foo”>
+    asdf
+    <prosody strength=”strong”>
+        more text
+        <arg num=”2”/>
+    </prosody>
+    <arg num=”1”>
+</cmd>
+<env name=”bar”>
+    <says>
+        <break time=”3ms”/>
+        qwerty
+        <content/>
+        <arg num=”3”>
+    </says>
+    <defines>
+        <cmd name=”baz”>
+            buz
+        </cmd>
+    </defines>
+</env>
+</latex>
 ```
 From the following LaTeX…  
 ```
-\\foo{a}{b}  
-\\begin{bar}{c}{d}{e}  
+\foo{a}{b}  
+\begin{bar}{c}{d}{e}  
     I’m just some text  
-    \\baz  
-\\end{bar}
+    \baz  
+\end{bar}
 ```
 … the parser should generate…  
-
-\<speak\>  
-asdf  
-\<prosody strength="strong"\>  
-b  
-\</prosody\>  
-a  
-\<break time=”3ms”/\>  
-qwerty  
-I’m just some text  
-buz  
-e  
-\</speak\>
+```
+<speak>
+asdf
+<prosody strength=”strong”>
+b
+</prosody>
+a
+<break time=”3ms”/>
+qwerty
+I’m just some text
+buz
+e
+</speak>
+```
 
 ## Sub-Story 2: As a researcher I want to have tables read aloud when first referenced so I can have proper context for data in paper&#39;s I&#39;m listening to.
 
