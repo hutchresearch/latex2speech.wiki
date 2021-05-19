@@ -18,7 +18,7 @@ The Web Application module is what the user will use to interact with our Tex2Sp
 
 The general flow of the Web Application Architecture:
 
-![Web Application Architecture](https://github.com/hutchresearch/latex2speech/blob/main/tex2speech/Documentation/)
+![Web Application Architecture](https://github.com/hutchresearch/latex2speech/blob/main/tex2speech/Documentation/webapp_documentation/web_app.png)
 
 Walking through the diagram, the user will interact with our web application that is being hosted with AWS Elastic Beanstalk. When the user uploads their necessary documents for conversion, they have the option to configure specific pronunciation.  This will be discussed in greater detail in another portion of this wiki, in short, the configuration allows the user to customize how their document is read. For example, a user can change the voice of who is reading their document, or they can choose how bold tags in LaTeX are spoken (with emphasis or an increased rate, etc).
 
