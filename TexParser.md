@@ -1,88 +1,8 @@
-## Sub-Story 1: As a developer I want to have a flexible way to specify and modify how certain LaTeX commands are pronounced so I can quickly iterate over possible pronunciations and provide the best experience to the end user.
+The TexParser module is the heart of this project. Its function is similar to the LaTeX to pdf compiler, except that its goal is to parse LaTeX into a stream of text, marked up with SSML, for use in text-to-speech generation.
 
-Sample XML
+## Storing Supported LaTeX Commands
 
-\&lt;cmd name=&quot;foo&quot; type = &quot;none&quot;\&gt;
-
-asdf
-
-\&lt;prosody strength=&quot;strong&quot;\&gt;
-
-\&lt;arg num=&quot;2&quot;/\&gt;
-
-\&lt;/prosody\&gt;
-
-\&lt;arg num=&quot;1&quot;\&gt;
-
-\&lt;/cmd\&gt;
-
-\&lt;env name=&quot;bar&quot; type = &quot;none&quot;\&gt;
-
-\&lt;says\&gt;
-
-\&lt;break time=&quot;3ms&quot;/\&gt;
-
-qwerty
-
-\&lt;content/\&gt;
-
-\&lt;arg num=&quot;3&quot;\&gt;
-
-\&lt;/says\&gt;
-
-\&lt;defines\&gt;
-
-\&lt;cmd name=&quot;baz&quot;\&gt;
-
-buz
-
-\&lt;/cmd\&gt;
-
-\&lt;/defines\&gt;
-
-\&lt;/env\&gt;
-
-With input LaTeX…
-
-\foo{a}{b}
-
-\begin{bar}{c}{d}{e}
-
-I&#39;m just some text
-
-\baz
-
-\end{bar}
-
-… the parser should generate…
-
-\&lt;speak\&gt;
-
-asdf
-
-\&lt;prosody strength=&quot;strong&quot;\&gt;
-
-b
-
-\&lt;/prosody\&gt;
-
-a
-
-\&lt;break time=&quot;3ms&quot;/\&gt;
-
-qwerty
-
-I&#39;m just some text
-
-buz
-
-e
-
-\&lt;speak/\&gt;
-
-### Design
-
-To fulfill this user story, we designed a system that was both robust and flexible enough to effectively cover many possible conversion scenarios, while still being feasible to implement. As the lowfi mock shows, an external XML file is used to actually specify how every command, environment, and command within an environment should be said via SSML. To use this XML file, we decided on creating a MVC design that used an intermediate database to handle all parsing of the XML file. This is not only done to separate code and leave flexibility to change the database implementation, but the conversion database also creates all the SSMLElement objects that are used to create the SSMLElement tree.
+We designed a system that was both robust and flexible enough to effectively cover many possible conversion scenarios, while still being feasible to implement. An external XML file is used to actually specify how every command, environment, and command within an environment should be said via SSML. To use this XML file, we decided on creating a MVC design that used an intermediate database to handle all parsing of the XML file. This is not only done to separate code and leave flexibility to change the database implementation, but the conversion database also creates all the SSMLElement objects that are used to create the SSMLElement tree.
 
 Creating an intermediate SSMLElement tree from our own proprietary objects was a decision made for the following reasons:
 
@@ -91,8 +11,60 @@ Creating an intermediate SSMLElement tree from our own proprietary objects was a
 3. It allows us to decide what common SSML elements we&#39;ll have to support
 4. Creating our own classes allows us flexibility to design classes for solving implementation specific problems as they arise.
 
+SSMLElements were designed with their eventual final form as a python ElementTree in mind, the most significant consequence of which is the headText and tailText attributes. This has a 1 to 1 correspondence with how the ElementTree package stores text within/after a XML node, and so makes it easier for us to convert each node to an XML node afterward. The structure of the classes used in the SSMLElement tree are noted in this [UML Diagram](https://drive.google.com/file/d/13Mo2lIcMQ8HWOBzBVdM_ZZ1w5mYrIlI1/view?usp=sharing).
 
-SSMLElement&#39;s were designed with their eventual final form as a python ElementTree in mind, the most significant consequence of which is the headText and tailText attributes. This has a 1 to 1 correspondence with how the ElementTree package stores text within/after a XML node, and so makes it easier for us to convert each node to an XML node afterward. The structure of the classes used in the SSMLElement tree are noted in this [UML Diagram](https://drive.google.com/file/d/13Mo2lIcMQ8HWOBzBVdM_ZZ1w5mYrIlI1/view?usp=sharing).
+### Pronunciation XML Structure
+
+Under the root LaTeX node there can be either \<cmd\> or \<env\> tags. The corresponding name must be specified as an attribute. Inside the cmd nodes any SSML elements can be used, along with the tags \<text\> or \<arg\>. Inside env nodes there are two separator tags called <says> and <defines>, where <says> defines how the environment will be read out and <defines> defines (or redefines) commands within the specific environment. Within the <says> tag, a <content> tag must be used to denote the relative position of the environments contents.
+
+Sample
+
+<latex>
+<cmd name=”foo”>
+    asdf
+    <prosody strength=”strong”>
+        more text
+        <arg num=”2”/>
+    </prosody>
+    <arg num=”1”>
+</cmd>
+<env name=”bar”>
+    <says>
+        <break time=”3ms”/>
+        qwerty
+        <content/>
+        <arg num=”3”>
+    </says>
+    <defines>
+        <cmd name=”baz”>
+            buz
+        </cmd>
+    </defines>
+</env>
+</latex>
+
+With input LaTeX…
+
+\foo{a}{b}
+\begin{bar}{c}{d}{e}
+    I’m just some text
+    \baz
+\end{bar}
+
+… the parser should generate…
+
+<speak>
+asdf
+<prosody strength=”strong”>
+b
+</prosody>
+a
+<break time=”3ms”/>
+qwerty
+I’m just some text
+buz
+e
+</speak>
 
 ## Sub-Story 2: As a researcher I want to have tables read aloud when first referenced so I can have proper context for data in paper&#39;s I&#39;m listening to.
 
