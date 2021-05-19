@@ -34,18 +34,18 @@ Sets the repeat point. If this tag is present, when the parser reaches the last 
 As a convention, text at the beginning of a function does NOT start with "the". For example: \<text\>integral of\<\/text\>, NOT \<text\>the integral of\<\/text\>
 
 ### Example:  
-
->\<\!\-\-Name of sympy class that represents addition\-\-\>  
->\<Add\>  
->    \<\!\-\-Allows an arbitrary number of arguments.\-\-\>    
->    \<arg /\>  
->    \<\!\-\-Everything below this tag will be repeated until there are no more args\-\-\>  
->    \<repeat /\>  
->    \<\!\-\-No spaces before or after 'plus'\-\-\>  
->    \<text\>plus\</text\>  
->    \<arg /\>  
->\</Add\>  
-
+```
+<!--Name of sympy class that represents addition-->  
+<Add\>  
+    <!--Allows an arbitrary number of arguments.-->    
+    <arg />  
+    <!--Everything below this tag will be repeated until there are no more args-->  
+    <repeat />  
+    <!--No spaces before or after 'plus'-->  
+    <text>plus<text\>  
+    <arg \>  
+<Add\>  
+```
 # Usage of SympyToSSML
 The user should call `convert_sympy_ssml(<sympy object>, <quantity mode>)`.  
 ## Quantity Modes
