@@ -18,7 +18,7 @@ SSMLElements were designed with their eventual final form as a python ElementTre
 Under the root LaTeX node there can be either \<cmd\> or \<env\> tags. The corresponding name must be specified as an attribute. Inside the cmd nodes any SSML elements can be used, along with the tags \<text\> or \<arg\>. Inside env nodes there are two separator tags called \<says\> and \<defines\>, where \<says\> defines how the environment will be read out and \<defines\> defines (or redefines) commands within the specific environment. Within the \<says\> tag, a \<content\> tag must be used to denote the relative position of the environments contents.
 
 Sample
-
+```
 \<latex\>  
 \<cmd name="foo"\>  
     asdf  
@@ -42,15 +42,15 @@ Sample
     \</defines\>  
 \</env\>  
 \</latex\>  
-
+```
 From the following LaTeX…  
-
+```
 \\foo{a}{b}  
 \\begin{bar}{c}{d}{e}  
     I’m just some text  
     \\baz  
 \\end{bar}
-
+```
 … the parser should generate…  
 
 \<speak\>  
