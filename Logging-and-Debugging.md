@@ -1,4 +1,4 @@
-This project contains a small logging utility that is useful for debugging.
+This project contains a small logging utility that is useful for debugging. It is defined in `logger.py`
 
 To use it, first import it into your python file:
 ```
