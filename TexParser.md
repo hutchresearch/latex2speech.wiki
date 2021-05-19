@@ -1,4 +1,4 @@
-The TexParser module is the heart of this project. Its function is similar to the LaTeX to pdf compiler, except that its goal is to parse LaTeX into a stream of text, marked up with SSML, for use in text-to-speech generation.
+The TexParser module is the heart of this project. Its function is similar to a LaTeX to pdf compiler, except that its goal is to parse LaTeX into a stream of text, marked up with SSML, for use in text-to-speech generation.
 
 ## Storing Supported LaTeX Commands
 
@@ -15,56 +15,56 @@ SSMLElements were designed with their eventual final form as a python ElementTre
 
 ### Pronunciation XML Structure
 
-Under the root LaTeX node there can be either \<cmd\> or \<env\> tags. The corresponding name must be specified as an attribute. Inside the cmd nodes any SSML elements can be used, along with the tags \<text\> or \<arg\>. Inside env nodes there are two separator tags called <says> and <defines>, where <says> defines how the environment will be read out and <defines> defines (or redefines) commands within the specific environment. Within the <says> tag, a <content> tag must be used to denote the relative position of the environments contents.
+Under the root LaTeX node there can be either \<cmd\> or \<env\> tags. The corresponding name must be specified as an attribute. Inside the cmd nodes any SSML elements can be used, along with the tags \<text\> or \<arg\>. Inside env nodes there are two separator tags called \<says\> and \<defines\>, where \<says\> defines how the environment will be read out and \<defines\> defines (or redefines) commands within the specific environment. Within the \<says\> tag, a \<content\> tag must be used to denote the relative position of the environments contents.
 
 Sample
 
-<latex>
-<cmd name=”foo”>
-    asdf
-    <prosody strength=”strong”>
-        more text
-        <arg num=”2”/>
-    </prosody>
-    <arg num=”1”>
-</cmd>
-<env name=”bar”>
-    <says>
-        <break time=”3ms”/>
-        qwerty
-        <content/>
-        <arg num=”3”>
-    </says>
-    <defines>
-        <cmd name=”baz”>
-            buz
-        </cmd>
-    </defines>
-</env>
-</latex>
+\<latex\>  
+\<cmd name="foo"\>  
+    asdf  
+    \<prosody strength="strong"\>  
+        more text  
+        \<arg num="2"/\>  
+    \</prosody\>  
+    \<arg num="1"\>  
+\</cmd\>  
+\<env name="bar"\>  
+    \<says\>  
+        \<break time="3ms"/\>  
+        qwerty  
+        \<content/\>  
+        \<arg num="3"\>  
+    \</says\>  
+    \<defines\>  
+        \<cmd name="baz"\>  
+            buz  
+        \</cmd\>  
+    \</defines\>  
+\</env\>  
+\</latex\>  
 
-With input LaTeX…
+From the following LaTeX…  
 
-\foo{a}{b}
-\begin{bar}{c}{d}{e}
-    I’m just some text
-    \baz
-\end{bar}
+\\foo{a}{b}  
+\\begin{bar}{c}{d}{e}  
+    I’m just some text  
+    \\baz  
+\\end{bar}
 
-… the parser should generate…
+… the parser should generate…  
 
-<speak>
-asdf
-<prosody strength=”strong”>
-b
-</prosody>
-a
-<break time=”3ms”/>
-qwerty
-I’m just some text
-buz
-e
-</speak>
+\<speak\>  
+asdf  
+\<prosody strength="strong"\>  
+b  
+\</prosody\>  
+a  
+\<break time=”3ms”/\>  
+qwerty  
+I’m just some text  
+buz  
+e  
+\</speak\>
 
 ## Sub-Story 2: As a researcher I want to have tables read aloud when first referenced so I can have proper context for data in paper&#39;s I&#39;m listening to.
 
