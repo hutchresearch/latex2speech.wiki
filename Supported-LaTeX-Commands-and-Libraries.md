@@ -1,4 +1,4 @@
-##Commands the Parser Currently Supports: 
+## Commands the Parser Currently Supports
 These are defined in static/pronunciation.xml and static/sympy_funcs.xml.
 
 >>  \title
