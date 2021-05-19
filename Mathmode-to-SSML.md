@@ -36,8 +36,8 @@ As a convention, text at the beginning of a function does NOT start with "the". 
 ### Example:  
 ```
 <!--Name of sympy class that represents addition-->  
-<Add\>  
-    <!--Allows an arbitrary number of arguments.-->    
+<Add>  
+    <!--Allows an arbitrary number of arguments-->    
     <arg />  
     <!--Everything below this tag will be repeated until there are no more args-->  
     <repeat />  
