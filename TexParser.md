@@ -11,7 +11,8 @@ Creating an intermediate SSMLElement tree from our own proprietary objects was a
 3. It allows us to decide what common SSML elements we&#39;ll have to support
 4. Creating our own classes allows us flexibility to design classes for solving implementation specific problems as they arise.
 
-SSMLElements were designed with their eventual final form as a python ElementTree in mind, the most significant consequence of which is the headText and tailText attributes. This has a 1 to 1 correspondence with how the ElementTree package stores text within/after a XML node, and so makes it easier for us to convert each node to an XML node afterward. The structure of the classes used in the SSMLElement tree are noted in this [UML Diagram](https://drive.google.com/file/d/13Mo2lIcMQ8HWOBzBVdM_ZZ1w5mYrIlI1/view?usp=sharing).
+SSMLElements were designed with their eventual final form as a python ElementTree in mind, the most significant consequence of which is the headText and tailText attributes. This has a 1 to 1 correspondence with how the ElementTree package stores text within/after a XML node, and so makes it easier for us to convert each node to an XML node afterward. The structure of the classes used in the SSMLElement tree are noted in the following UML diagram:
+![UML Diagram for SSMLElement Tree](https://github.com/hutchresearch/latex2speech/blob/main/tex2speech/Documentation/xml_documentation/SSMLUMLDiagram.png)
 
 ### Pronunciation XML Structure
 
