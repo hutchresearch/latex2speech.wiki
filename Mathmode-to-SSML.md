@@ -1,7 +1,7 @@
 When the main LaTeX parser flags an argument as a LaTeX mathmode object it will be fed into this parser, which generates LaTeX mathmode to a SymPy object, then a SymPy object to SSML.  
 Please see the [SymPy documentation](https://docs.sympy.org) for an explanation of the overall structure of SymPy objects, and what each SymPy function does. Our pronunciation of these functions was based on the SymPy documentation for SymPy version 1.8.
 
-# Files
+## Files
 
 Converting LaTeX to SymPy:  
 `tex_to_sympy.py`  
