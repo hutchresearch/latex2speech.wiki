@@ -42,9 +42,9 @@ As a convention, text at the beginning of a function does NOT start with "the". 
     <!--Everything below this tag will be repeated until there are no more args-->  
     <repeat />  
     <!--No spaces before or after 'plus'-->  
-    <text>plus<text\>  
-    <arg \>  
-<Add\>  
+    <text>plus</text>  
+    <arg />  
+</Add>  
 ```
 # Usage of SympyToSSML
 The user should call `convert_sympy_ssml(<sympy object>, <quantity mode>)`.  
