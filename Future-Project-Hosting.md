@@ -32,8 +32,8 @@ Here you can learn about the payment of using [Amazon S3](https://aws.amazon.com
 
 #### AWS Cloud Credit for Research
 
-The following are the requirements to apply for this
-- [ ] Full-time faculty at an accredited reseasch insitution
+The following are the requirements to apply for this:
+- [ ] Full-time faculty at an accredited research institution
 - [ ] Full-time research staff at an accredited research institution
 - [ ] Graduate, post-graduate, or PhD students enrolled at an accredited research institution
 
