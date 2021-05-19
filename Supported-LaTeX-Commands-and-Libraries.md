@@ -1,5 +1,5 @@
 ## Commands the Parser Currently Supports
-These are defined in static/pronunciation.xml and static/sympy_funcs.xml.
+These are defined in static/pronunciation.xml and static/sympy_funcs.xml
 
 >>  \title
 
