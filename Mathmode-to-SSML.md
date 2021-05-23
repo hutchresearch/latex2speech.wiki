@@ -64,6 +64,10 @@ Same as QuantityModes.QUANTITY , but with \"begin parentheses\" and \"end parent
 Same as QuantityModes.QUANTITY_NUMBERED , but with \"begin nth parentheses\" and \"end nth parentheses\".   
 
 # Future Work
+
+SymPy is not an ideal solution. For example, it does not support the "plus or minus" operator! If there is a way to use a different solution without taking on an enormous workload, do it.  
+The meaning of a math problem is never changed during processing, but the current system tends to shuffle terms around from their original form. This is due to SymPy trying to simplify the equation. It would be better if the math equation was changed only minimally.
+
 There are some sympy functions we did not implement due to a lack of mathematical knowledge. These are noted in static/sympy_funcs.xml. Search the document for "TODO" to find and implement them.  
 
 sympytossml.py parses through a sympy object based on the pronunciation supplied in sympy_funcs.xml. We support a variable number of arguments through the <repeat> tag. If a sympy object has fewer args than <arg> tags in its xml entry, the program goes into an infinite loop.  
@@ -72,5 +76,3 @@ EXPANSION: Related to above bug. some SymPy functions may need drastically diffe
 Many LaTeX documents contain math mode portions which are not actually proper math expressions and thus are not able to be converted by our process. We were unable to find a good solution for this issue; we simply added an if statement at the end of tex_to_sympy.py which prevents these subscript strings from going through the mathmode to ssml process. Future developers may want to adopt a different approach instead of assuming all math mode strings are proper math equations.
 
 It might be better for the user if math mode which doesn't work with our system was rendered as raw text, rather than an error message.
-
-The meaning of a math problem is never changed during processing, the current system tends to shuffle terms around from their original form. This is due to SymPy trying to simplify the equation. It would be better if the math equation was changed only minimally.
