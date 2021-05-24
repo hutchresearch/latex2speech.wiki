@@ -77,7 +77,7 @@ Many LaTeX documents contain math mode portions which are not actually proper ma
 
 It might be better for the user if math mode which doesn't work with our system was rendered as raw text, rather than an error message.
 
-**Known Mathmode Bugs:**
+### Known Mathmode Bugs:
 
 **In Proper Math Mode Input Bug**
 
