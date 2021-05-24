@@ -125,3 +125,39 @@ To solve this issue, currently we have three separate buttons that users will be
 ## Math Equations
 
 When the main LaTeX parser flags an argument as a LaTeX mathmode object it is handed over to another parser that converts LaTeX mathmode to a Sympy object, then a Sympy object to SSML. See the [Mathmode to SSML wiki page](https://github.com/hutchresearch/latex2speech/wiki/Mathmode-to-SSML) for documentation on this process.
+
+### Known TexParser Bugs
+
+**Commands That Don't Use { } Bug**
+
+Certain commands such as `\item`, `{\emph stuff}`, etc which are not in the traditional format of `\command{}` do not work well with our parser. `\item` is currently temporarily done with an if statement to find `\item` and add all contents afterwards. However, this is not a good solution since there could potentially be nested commands/environments/mathmode that needs to be rendered. `{\emph stuff}` is a problem since when our parser goes through this, it does not put emphasis tags around the "stuff" component.
+
+**Expected "x", reached end of file Error - [Issue](https://github.com/hutchresearch/latex2speech/issues/101)**
+
+This is 25.96% of the errors that have currently occurred. Essentially, there are multiple LaTeX commands `\newc`, `\def`, `\newcommand` that users write at the top of their files. These commands allow them to replace a regular environment with a smaller one. For example `\newcommand{\beq}{\begin{equation}` means that in this LaTeX document, I can use `\beq` instead of typing out `\begin{equation}`. However, because of this, when TexSoup sees `\begin{equation}` in these newcommand, def, etc it gets confused. It believes there should be an associated closing tag, but it can't find it in the correct position and errors out.
+
+**Command `\item` invalid in math mode Error**
+
+Occurs 16.45% of the time, from file h2625.tex this occurs when `\item` is nested within `\begin{list}{} \end{list}`. There shouldn't be any math mode involved, could be erroring at that extra {}.
+
+Expected "x", instead got "y" Error
+
+This occurs 4.79% of the time in current files that are erroring. So far, we were able to lessen the occurrence of this error due to some backslash commands that didn't give a command/environment white space.
+
+**Malformed Argument Error**
+
+Occurs 11.60% from current tests, there are multiple problems that cause this, an example that causes this, is there isn't enough whitespace between commands. For example `\def\t{theta}\def\T{Theta}` error out due to this. Instead of them being side by side, the want to be in the following format:
+
+```LaTeX
+\def\t{\theta}
+
+\def\T{\theta}
+```
+
+Uncaught Errors
+
+12.19% of errors are currently uncaught.
+
+Other Errors
+
+Remaining 6.8% of bugs. There are other errors that were not mentioned on this list from our error_log. You can view them in the \Documentation\GenerateErrorLogs\parse_data\error_log.txt, and they do not occur often, which could mean they are edge cases.
